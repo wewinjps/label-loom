@@ -110,8 +110,8 @@ function geometry() {
   const s = state.sheet;
   const contentW = Math.max(1, page.w - s.ml * 2);
   const contentH = Math.max(1, page.h - s.mt * 2);
-  const colsAuto = Math.floor((contentW + s.gx) / (s.lw + s.gx));
-  const rowsAuto = Math.floor((contentH + s.gy) / (s.lh + s.gy));
+  const colsAuto = Math.floor((contentW + s.gx + 1e-6) / (s.lw + s.gx));
+  const rowsAuto = Math.floor((contentH + s.gy + 1e-6) / (s.lh + s.gy));
   const cols = clamp(s.cols > 0 ? s.cols : colsAuto, 1, 12);
   const rowsPer = clamp(rowsAuto, 1, 40);
   return { page, contentW, contentH, cols, rowsPer, perPage: cols * rowsPer };
