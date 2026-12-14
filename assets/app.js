@@ -15,11 +15,11 @@ const PAGE_SIZES = {
 };
 
 const PRESETS = {
-  avery5160: { page: 'letter', lw: 38.1, lh: 21.2, mt: 12.7, ml: 4.8, gx: 3.2, gy: 0 },
-  avery5163: { page: 'letter', lw: 101.6, lh: 50.8, mt: 12.7, ml: 4.7, gx: 3.2, gy: 0 },
-  '50x30': { page: 'a4', lw: 50, lh: 30, mt: 12, ml: 8, gx: 2, gy: 2 },
-  '70x37': { page: 'a4', lw: 70, lh: 37, mt: 12, ml: 6, gx: 2, gy: 2 },
-  '100x50': { page: 'a4', lw: 100, lh: 50, mt: 12, ml: 5, gx: 0, gy: 0 },
+  '66x25': { page: 'letter', lw: 66.7, lh: 25.4, mt: 12.7, ml: 4.7, gx: 3.2, gy: 0 },
+  '101x50': { page: 'letter', lw: 101.6, lh: 50.8, mt: 12.7, ml: 4.75, gx: 3.2, gy: 0 },
+  '50x30': { page: 'a4', lw: 50, lh: 30, mt: 8, ml: 2, gx: 2, gy: 2 },
+  '70x37': { page: 'a4', lw: 70, lh: 37, mt: 8, ml: 34, gx: 2, gy: 2 },
+  '100x50': { page: 'a4', lw: 100, lh: 50, mt: 16, ml: 4, gx: 2, gy: 2 },
 };
 
 const SAMPLE = [
@@ -135,7 +135,7 @@ function labelGeometry(row) {
     module = innerW / barsWModules;
     fitNote = true;
   }
-  const symbolW = Math.min(innerW, barsWModules * module);
+  const symbolW = barsWModules * module;
   return { pad, innerW, innerH, capH, hrH, barH, module, symbolW, fitNote };
 }
 
@@ -299,9 +299,17 @@ function renderWarnings() {
   const dupes = [...seen.entries()].filter(([, n]) => n > 1).length;
 
   const narrow = [];
+  const clipped = [];
   for (const row of validRows()) {
     const geo = labelGeometry(row);
     if (geo.fitNote && geo.module < GOOD_MODULE_MM) narrow.push(row);
+    if (!state.sym.fit && geo.symbolW > geo.innerW + 0.01) clipped.push(row);
+  }
+  if (clipped.length) {
+    list.push(
+      `${clipped.length} label${clipped.length === 1 ? '' : 's'} ${clipped.length === 1 ? 'is' : 'are'} wider than the label at ${state.sym.module} mm modules and will be cut off. `
+      + 'Turn on “Shrink module width to fit”, widen the label, or shorten the code — a clipped barcode does not scan.',
+    );
   }
   if (narrow.length) {
     const worst = Math.min(...narrow.map((r) => labelGeometry(r).module));

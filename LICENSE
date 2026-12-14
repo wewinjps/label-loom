@@ -9,5 +9,5 @@ The Code 128 symbol patterns used by assets/code128.js are the published table o
 ISO/IEC 15417, a public symbology standard; the encoder, the sheet layout engine and
 the interface are original work of the copyright holder.
 
-"GS1", "EAN", "UPC", "Avery" and other marks named on the site belong to their owners.
+"GS1", "EAN", "UPC" and other marks named on the site belong to their owners.
 This project is not affiliated with, endorsed by, or sponsored by any of them.

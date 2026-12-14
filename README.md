@@ -16,7 +16,7 @@ preview, print. No account, no upload, no watermark, no build step.
 | Symbology | Code 128, set B for text with automatic set C compaction for runs of 4+ digits, modulo-103 check symbol, 10-module quiet zone |
 | Symbol options | Bar height, module width, human-readable position (above / below / none), quiet zone 10–30 modules, auto-shrink to fit the label |
 | Codes | Row list with copies and caption, CSV import (`code,copies,caption`), consecutive numbering (`prefix`, start, count, step, digits) |
-| Sheet | A4 and US Letter, label width/height, margins, gaps, column count, skip cells, hairline borders, cut guides, presets for common label stock |
+| Sheet | A4 and US Letter, label width/height, margins, gaps, column count, skip cells, hairline borders, cut guides, presets for common stock sizes |
 | Output | True-size print via `@page` and millimetre layout, project export/import (JSON), codes as CSV, share link carrying settings |
 | Privacy | No network requests at runtime, no analytics, no accounts; state stays in `localStorage` |
 
