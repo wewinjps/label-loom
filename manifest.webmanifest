@@ -1,0 +1,14 @@
+{
+  "name": "Label Loom — barcode label sheets",
+  "short_name": "Label Loom",
+  "description": "Turn a SKU list into print-ready Code 128 barcode label sheets, entirely in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f3",
+  "theme_color": "#14614b",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
