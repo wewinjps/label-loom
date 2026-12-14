@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label Loom — bulk Code 128 barcode label sheets, free and in your browser</title>
+<meta name="description" content="Turn a SKU list into print-ready Code 128 barcode label sheets. Choose your label size, page, and module width, check the preview, print. Runs entirely in your browser: nothing is uploaded, no account, no limits.">
+<meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://wewinjps.github.io/label-loom/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Label Loom — bulk Code 128 barcode label sheets">
+<meta property="og:description" content="SKU list in, print-ready label sheets out. Real millimetre sizes, 100% local, free, no signup.">
+<meta property="og:url" content="https://wewinjps.github.io/label-loom/">
+<meta property="og:image" content="https://wewinjps.github.io/label-loom/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Label Loom",
+  "url": "https://wewinjps.github.io/label-loom/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any browser",
+  "description": "Bulk Code 128 barcode label sheet generator that runs entirely in the browser.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Code 128 set B/C automatic compaction",
+    "Millimetre-accurate label sheets (A4 and Letter)",
+    "CSV import and consecutive numbering",
+    "Local-only processing with no upload"
+  ],
+  "publisher": { "@type": "Organization", "name": "MoneyArchive Lab" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my label data sent anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The page has no server work behind it: the barcodes are drawn by JavaScript in your browser, and nothing leaves your device. You can run it offline once the page has loaded." }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the printed labels be the exact size?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The preview is laid out in millimetres, so a label sheet prints at its true size when your printer dialog uses 100% scale — not fit-to-page. Turn off headers and footers to keep the margins exact." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which barcode does it make?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Code 128, using set C for runs of four or more digits and set B for text, with the standard modulo-103 check symbol. Code 128 carries printable ASCII only, so non-English characters are reported as errors instead of being printed as a barcode that will not scan." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use it for retail GTINs?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Code 128 is the usual carrier for internal SKUs, asset tags and shipping references. Retail trade items normally need an EAN/UPC or GS1-128 symbol built from a GS1-issued company prefix; Label Loom is not affiliated with GS1 and does not issue numbers." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#workbench">Skip to the workbench</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="Label Loom home">
+      <img src="assets/favicon.svg" alt="" width="28" height="28">
+      <span class="brand-name">Label&nbsp;Loom</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#workbench">Workbench</a>
+      <a href="#how">How it works</a>
+      <a href="#printing">Printing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="ghost" id="themeBtn" type="button" aria-pressed="false" title="Switch colour theme">
+      <span class="theme-ico" aria-hidden="true">◐</span><span class="theme-txt">Theme</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>SKU list in. Print-ready barcode label sheets out.</h1>
+    <p class="lede">
+      Label Loom turns a list of product codes into Code&nbsp;128 barcode labels on a
+      millimetre-accurate sheet — pick the label size your stock uses, check the preview,
+      print. Everything is computed in your browser: no upload, no account, no watermark.
+    </p>
+    <ul class="hero-facts">
+      <li><strong>Code 128</strong> set B/C auto-compaction</li>
+      <li><strong>True-size</strong> A4 and US Letter sheets</li>
+      <li><strong>Local only</strong> — your data never leaves the page</li>
+    </ul>
+  </section>
+
+  <section id="workbench" class="workbench wrap" aria-label="Barcode label workbench">
+    <div class="panel controls">
+      <div class="panel-head">
+        <h2>Workbench</h2>
+        <span class="muted" id="rowSummary" aria-live="polite">0 labels</span>
+      </div>
+
+      <section class="group" aria-labelledby="g-items">
+        <h3 id="g-items">1 · Codes</h3>
+        <p class="hint">One code per row. <code>Copies</code> repeats the label; the optional caption prints above the barcode.</p>
+        <div class="table-wrap">
+          <table class="rows" id="rowsTable">
+            <thead>
+              <tr><th scope="col">Code (ASCII)</th><th scope="col">Copies</th><th scope="col">Caption</th><th scope="col"><span class="sr">Remove</span></th></tr>
+            </thead>
+            <tbody id="rowsBody"></tbody>
+          </table>
+        </div>
+        <div class="btnrow">
+          <button type="button" class="btn" id="addRowBtn">+ Add code</button>
+          <button type="button" class="btn" id="csvBtn">Paste CSV…</button>
+          <button type="button" class="btn" id="numberBtn">Numbering…</button>
+          <button type="button" class="btn" id="sampleBtn">Load sample</button>
+          <button type="button" class="btn danger" id="clearBtn">Clear</button>
+        </div>
+        <div class="dialog" id="csvDialog" hidden>
+          <label for="csvText">CSV: <code>code</code>, <code>copies</code>, <code>caption</code> — a header row is fine</label>
+          <textarea id="csvText" rows="6" spellcheck="false" placeholder="SKU-0001,4,Black / Medium&#10;SKU-0002,4,Navy / Large"></textarea>
+          <div class="btnrow">
+            <button type="button" class="btn primary" id="csvApply">Import</button>
+            <button type="button" class="btn" id="csvCancel">Cancel</button>
+          </div>
+        </div>
+        <div class="dialog" id="numberDialog" hidden>
+          <div class="grid2">
+            <label>Prefix <input id="numPrefix" value="SKU-" spellcheck="false"></label>
+            <label>Start <input id="numStart" type="number" value="1" min="0" step="1"></label>
+            <label>Count <input id="numCount" type="number" value="12" min="1" max="500" step="1"></label>
+            <label>Step <input id="numStep" type="number" value="1" min="1" step="1"></label>
+            <label>Digits <input id="numDigits" type="number" value="4" min="1" max="10" step="1"></label>
+            <label>Copies each <input id="numCopies" type="number" value="2" min="1" max="99" step="1"></label>
+          </div>
+          <div class="btnrow">
+            <button type="button" class="btn primary" id="numApply">Generate codes</button>
+            <button type="button" class="btn" id="numCancel">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g-symbol">
+        <h3 id="g-symbol">2 · Symbol</h3>
+        <div class="grid2">
+          <label>Bar height <span class="unit">mm</span>
+            <input id="symHeight" type="number" value="12" min="4" max="40" step="0.5">
+          </label>
+          <label>Module width <span class="unit">mm</span>
+            <input id="symModule" type="number" value="0.25" min="0.15" max="0.6" step="0.01">
+          </label>
+          <label>Human-readable
+            <select id="symHr">
+              <option value="below" selected>Below the bars</option>
+              <option value="above">Above the bars</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label>Quiet zone <span class="unit">modules</span>
+            <input id="symQuiet" type="number" value="10" min="10" max="30" step="1">
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="symFit" checked> Shrink module width to fit the label</label>
+        <p class="hint" id="symNote">Code 128 needs 10 modules of quiet zone on each side. Keep the module width at 0.25&nbsp;mm or more for a laser printer at 600&nbsp;dpi.</p>
+      </section>
+
+      <section class="group" aria-labelledby="g-sheet">
+        <h3 id="g-sheet">3 · Sheet</h3>
+        <div class="grid2">
+          <label>Page
+            <select id="sheetPage">
+              <option value="a4" selected>A4 · 210 × 297 mm</option>
+              <option value="letter">US Letter · 215.9 × 279.4 mm</option>
+            </select>
+          </label>
+          <label>Label preset
+            <select id="sheetPreset">
+              <option value="custom">Custom size</option>
+              <option value="avery5160">38.1 × 21.2 · 3 × 10 (5160)</option>
+              <option value="avery5163">101.6 × 50.8 · 2 × 5 (5163)</option>
+              <option value="50x30">50 × 30 · 4 × 8</option>
+              <option value="70x37">70 × 37 · 3 × 7</option>
+              <option value="100x50">100 × 50 · 2 × 5</option>
+            </select>
+          </label>
+          <label>Label width <span class="unit">mm</span><input id="sheetLw" type="number" value="50" min="15" max="200" step="0.1"></label>
+          <label>Label height <span class="unit">mm</span><input id="sheetLh" type="number" value="30" min="10" max="150" step="0.1"></label>
+          <label>Margin top <span class="unit">mm</span><input id="sheetMt" type="number" value="10" min="0" max="60" step="0.5"></label>
+          <label>Margin left <span class="unit">mm</span><input id="sheetMl" type="number" value="10" min="0" max="60" step="0.5"></label>
+          <label>Gap across <span class="unit">mm</span><input id="sheetGx" type="number" value="2" min="0" max="20" step="0.5"></label>
+          <label>Gap down <span class="unit">mm</span><input id="sheetGy" type="number" value="2" min="0" max="20" step="0.5"></label>
+        </div>
+        <div class="grid2">
+          <label>Columns <span class="unit">auto</span><input id="sheetCols" type="number" value="0" min="0" max="12" step="1" placeholder="auto"></label>
+          <label>Skip cells <span class="unit">first page</span><input id="sheetSkip" type="number" value="0" min="0" max="200" step="1"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="sheetBorder" checked> Hairline around each label</label>
+        <label class="check"><input type="checkbox" id="sheetCut" checked> Cut guides in the gaps</label>
+      </section>
+
+      <section class="group" aria-labelledby="g-file">
+        <h3 id="g-file">4 · Project</h3>
+        <p class="hint">Your work is saved in this browser as you type. Export it to keep a copy or move it to another machine.</p>
+        <div class="btnrow">
+          <button type="button" class="btn" id="exportBtn">Export project</button>
+          <button type="button" class="btn" id="importBtn">Import project</button>
+          <button type="button" class="btn" id="csvOutBtn">Codes as CSV</button>
+          <button type="button" class="btn" id="linkBtn">Copy share link</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+        <p class="hint" id="saveNote">Autosave ready.</p>
+      </section>
+    </div>
+
+    <div class="panel stage">
+      <div class="stage-head">
+        <div class="stage-title">
+          <h2>Sheet preview</h2>
+          <span class="muted" id="pageInfo">page 1 of 1</span>
+        </div>
+        <div class="stage-tools">
+          <button type="button" class="btn small" id="prevPage" aria-label="Previous page">‹</button>
+          <button type="button" class="btn small" id="nextPage" aria-label="Next page">›</button>
+          <label class="zoom">Zoom <input id="zoom" type="range" min="40" max="180" value="100" step="5"></label>
+          <button type="button" class="btn primary" id="printBtn">Print sheet</button>
+        </div>
+      </div>
+      <div class="warnings" id="warnings" aria-live="polite"></div>
+      <div class="stage-scroll">
+        <div class="sheet-host" id="sheetHost"></div>
+      </div>
+      <p class="stage-foot muted" id="sheetMeta"></p>
+    </div>
+  </section>
+
+  <section id="how" class="prose wrap">
+    <h2>How it works</h2>
+    <div class="cols">
+      <div>
+        <h3>1. Your codes</h3>
+        <p>Type codes in, paste a CSV, or generate a numbered series (<code>SKU-0001</code>, <code>SKU-0002</code>, …). A row can repeat a set number of copies and carry a caption — a size, a colour, a bin location.</p>
+      </div>
+      <div>
+        <h3>2. Symbol and sheet</h3>
+        <p>Set the bar height, module width and quiet zone, then match the label stock you already own: width, height, margins, gaps, columns. The sheet tells you how many labels fit and how many pages you will print.</p>
+      </div>
+      <div>
+        <h3>3. Print</h3>
+        <p>The preview is laid out in real millimetres. Print at 100% scale and every bar lands where the preview shows it. Check one sheet on plain paper against your stock before a full run.</p>
+      </div>
+    </div>
+    <h3>Why Code 128</h3>
+    <p>Code 128 packs the whole printable ASCII set into a compact symbol and switches to a numeric mode for runs of digits, so a 12-digit code takes about half the width of the same text in a letters-only symbology. It is the common choice for internal SKUs, asset tags, shelf labels, sample tracking and shipping references. It is not a replacement for a licensed retail GTIN.</p>
+  </section>
+
+  <section id="printing" class="prose wrap">
+    <h2>Printing that lines up</h2>
+    <ul class="checks">
+      <li>Choose <strong>100%</strong> (or “Actual size”) in the print dialog — never “Fit to page”.</li>
+      <li>Turn <strong>off headers and footers</strong>; browsers otherwise shrink the page to make room for them.</li>
+      <li>Set every margin in the print dialog to <strong>none</strong> and let the sheet's own margins position the labels.</li>
+      <li>Print <strong>one test sheet on plain paper</strong>, lay it over your label stock against a window or lamp, and confirm the cells line up before printing the run.</li>
+      <li>Laser printers hold 0.25&nbsp;mm modules well at 600&nbsp;dpi. If bars look soft or unevenly dark, widen the module or clean the drum — scanners need crisp edges, not ink.</li>
+      <li>Keep the quiet zone clear: no border, tape or handwriting inside 10 modules of either end.</li>
+    </ul>
+  </section>
+
+  <section id="faq" class="prose wrap">
+    <h2>FAQ</h2>
+    <details><summary>Is my label data sent anywhere?</summary>
+      <p>No. There is no server behind the workbench: the barcodes are drawn by JavaScript on your machine and the project file stays in your browser's storage until you export it. Nothing is uploaded, and the tool has no analytics or accounts.</p></details>
+    <details><summary>Will the labels be exactly the size I typed?</summary>
+      <p>Yes, when the print dialog uses 100% scale and no browser headers. The sheet is laid out in millimetres, which browsers convert to physical size on paper.</p></details>
+    <details><summary>What happens to characters Code 128 cannot hold?</summary>
+      <p>Set B of Code 128 covers printable ASCII only. A row containing an accented letter, Hangul, Cyrillic or an emoji is flagged in the warnings list and left out of the sheet instead of printing a barcode that would fail to scan.</p></details>
+    <details><summary>Can I make EAN or UPC retail barcodes?</summary>
+      <p>Not here. Retail trade items need an EAN/UPC (or GS1-128 for logistics) symbol built from a GS1-issued company prefix, and those numbers are licensed. Label Loom makes Code 128 from codes you already own, such as your own SKUs.</p></details>
+    <details><summary>How many labels can it handle?</summary>
+      <p>A few thousand labels render fine in a modern browser; the preview stops at 40 pages to stay quick, while printing always covers every page.</p></details>
+    <details><summary>Does it work offline?</summary>
+      <p>Once loaded, yes — the whole app is one page with two small local files. Add it to your home screen or keep the tab open on a shop laptop.</p></details>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div>
+    <strong>Label Loom</strong> · a Code 128 label sheet tool by MoneyArchive Lab.
+    <span class="muted">All rights reserved.</span>
+  </div>
+  <div class="muted small">
+    Barcodes come from your own codes. Code 128 is an ISO/IEC 15417 symbology; GS1 is a separate organisation and Label Loom is not affiliated with it.
+  </div>
+</footer>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

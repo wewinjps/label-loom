@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Label Loom — bulk Code 128 barcode label sheets">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f8f5"/>
+      <stop offset="1" stop-color="#e7ebe3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g transform="translate(80 90)">
+    <rect x="0" y="0" width="44" height="44" rx="11" fill="#14181a"/>
+    <g fill="#14181a" transform="translate(120 12)">
+      <text x="0" y="26" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#14181a">Label Loom</text>
+    </g>
+    <text x="0" y="120" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#14181a">
+      SKU list in.
+    </text>
+    <text x="0" y="188" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#14181a">
+      Barcode label sheets out.
+    </text>
+    <text x="0" y="244" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#4b5257">
+      Code 128 · true millimetre sizes · A4 and US Letter · nothing uploaded
+    </text>
+  </g>
+  <g transform="translate(80 400)">
+    <rect x="0" y="0" width="1040" height="150" rx="12" fill="#ffffff" stroke="#d5dbd1"/>
+    <g fill="#14181a">
+      <rect x="30" y="30" width="6" height="90"/><rect x="42" y="30" width="3" height="90"/>
+      <rect x="50" y="30" width="9" height="90"/><rect x="65" y="30" width="3" height="90"/>
+      <rect x="73" y="30" width="6" height="90"/><rect x="85" y="30" width="3" height="90"/>
+      <rect x="93" y="30" width="9" height="90"/><rect x="108" y="30" width="3" height="90"/>
+      <rect x="116" y="30" width="6" height="90"/><rect x="128" y="30" width="9" height="90"/>
+      <rect x="143" y="30" width="3" height="90"/><rect x="151" y="30" width="6" height="90"/>
+      <rect x="300" y="30" width="6" height="90"/><rect x="312" y="30" width="3" height="90"/>
+      <rect x="320" y="30" width="9" height="90"/><rect x="335" y="30" width="6" height="90"/>
+      <rect x="347" y="30" width="3" height="90"/><rect x="355" y="30" width="9" height="90"/>
+      <rect x="370" y="30" width="3" height="90"/><rect x="378" y="30" width="6" height="90"/>
+      <rect x="566" y="30" width="9" height="90"/><rect x="581" y="30" width="3" height="90"/>
+      <rect x="589" y="30" width="6" height="90"/><rect x="601" y="30" width="3" height="90"/>
+      <rect x="609" y="30" width="9" height="90"/><rect x="624" y="30" width="3" height="90"/>
+      <rect x="632" y="30" width="6" height="90"/><rect x="644" y="30" width="9" height="90"/>
+      <rect x="840" y="30" width="6" height="90"/><rect x="852" y="30" width="3" height="90"/>
+      <rect x="860" y="30" width="9" height="90"/><rect x="875" y="30" width="3" height="90"/>
+      <rect x="883" y="30" width="6" height="90"/><rect x="895" y="30" width="9" height="90"/>
+      <rect x="910" y="30" width="3" height="90"/><rect x="918" y="30" width="6" height="90"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#4b5257">
+      <text x="30" y="140">SKU-0001</text>
+      <text x="300" y="140">SKU-0002</text>
+      <text x="566" y="140">BIN-A-014</text>
+      <text x="840" y="140">PALLET-0417</text>
+    </g>
+    <g stroke="#c9cfc4" stroke-dasharray="4 4">
+      <line x1="260" y1="0" x2="260" y2="150"/>
+      <line x1="527" y1="0" x2="527" y2="150"/>
+      <line x1="793" y1="0" x2="793" y2="150"/>
+    </g>
+  </g>
+  <text x="80" y="596" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#6d757a">
+    wewinjps.github.io/label-loom · free · no account · runs in your browser
+  </text>
+</svg>
